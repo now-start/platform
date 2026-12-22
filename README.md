@@ -18,7 +18,7 @@ Spring Cloud 기반 플랫폼 모노레포입니다. 기존 독립 저장소였�
 Hazelcast와 Eureka 서버의 다중 네트워크 주소 선택은 [네트워크 설정](docs/network-address-selection.md)을 참고한다.
 
 - Java 25
-- Kotlin 2.4.21 (운영 코드·테스트 및 Gradle Kotlin DSL)
+- Kotlin 2.5.0 (운영 코드·테스트 및 Gradle Kotlin DSL)
 - Gradle Wrapper 사용
 - Docker 또는 Docker Compose
 - Gateway 간 Hazelcast 내부 통신 (기본 TCP 5701)
