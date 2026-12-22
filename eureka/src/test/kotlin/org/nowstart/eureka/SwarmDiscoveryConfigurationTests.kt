@@ -66,17 +66,15 @@ class SwarmDiscoveryConfigurationTests {
                 "eureka.swarm.service=localhost",
                 "eureka.client.registry-fetch-interval-seconds=10",
             )
-            .run(
-                { context ->
-                    assertThat(context).hasSingleBean(EurekaClientConfig::class.java)
-                    assertThat(context).hasSingleBean(PeerEurekaNodes::class.java)
-                    assertThat(
-                            context
-                                .getBean(EurekaClientConfigBean::class.java)
-                                .getRegistryFetchIntervalSeconds(),
-                        )
-                        .isEqualTo(10)
-                },
-            )
+            .run({ context ->
+                assertThat(context).hasSingleBean(EurekaClientConfig::class.java)
+                assertThat(context).hasSingleBean(PeerEurekaNodes::class.java)
+                assertThat(
+                        context
+                            .getBean(EurekaClientConfigBean::class.java)
+                            .getRegistryFetchIntervalSeconds(),
+                    )
+                    .isEqualTo(10)
+            })
     }
 }

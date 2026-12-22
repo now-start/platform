@@ -1,4 +1,4 @@
-version = "2.11.31"
+version = "2.11.32"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-hazelcast")
