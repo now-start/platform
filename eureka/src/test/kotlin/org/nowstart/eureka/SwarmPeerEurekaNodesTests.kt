@@ -104,16 +104,14 @@ class SwarmPeerEurekaNodesTests {
             .createPeerEurekaNode("http://10.0.0.4:8761/eureka/")
 
         nodes.updatePeerEurekaNodes(listOf("http://10.0.0.2:8761/eureka/"))
-        assertThatThrownBy(
-                {
-                    nodes.updatePeerEurekaNodes(
-                        listOf(
-                            "http://10.0.0.3:8761/eureka/",
-                            "http://10.0.0.4:8761/eureka/",
-                        ),
-                    )
-                },
-            )
+        assertThatThrownBy({
+                nodes.updatePeerEurekaNodes(
+                    listOf(
+                        "http://10.0.0.3:8761/eureka/",
+                        "http://10.0.0.4:8761/eureka/",
+                    ),
+                )
+            })
             .isInstanceOf(IllegalStateException::class.java)
         assertThat(nodes.getPeerEurekaNodes()).containsExactly(a)
         verify(a, never()).shutDown()

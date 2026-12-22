@@ -1,4 +1,4 @@
-version = "6.2.12"
+version = "6.2.13"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-oauth2-client")

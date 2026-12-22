@@ -10,12 +10,12 @@ buildscript {
 }
 
 plugins {
-    kotlin("jvm") version "2.4.21" apply false
-    kotlin("plugin.spring") version "2.4.21" apply false
-    id("org.springframework.boot") version "4.2.0" apply false
+    kotlin("jvm") version "2.5.0" apply false
+    kotlin("plugin.spring") version "2.5.0" apply false
+    id("org.springframework.boot") version "4.2.1" apply false
     id("com.diffplug.spotless") version "8.12.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("com.gorylenko.gradle-git-properties") version "4.0.1" apply false
+    id("com.gorylenko.gradle-git-properties") version "4.0.2" apply false
 }
 
 repositories { mavenCentral() }
@@ -35,11 +35,11 @@ subprojects {
     repositories { mavenCentral() }
     dependencyManagement {
         imports {
-            mavenBom("de.codecentric:spring-boot-admin-dependencies:4.1.5")
-            mavenBom("org.springframework.cloud:spring-cloud-dependencies:2026.0.0")
-            mavenBom("org.springdoc:springdoc-openapi-bom:3.2.1")
+            mavenBom("de.codecentric:spring-boot-admin-dependencies:4.2.0")
+            mavenBom("org.springframework.cloud:spring-cloud-dependencies:2026.0.1")
+            mavenBom("org.springdoc:springdoc-openapi-bom:3.3.0")
             mavenBom("io.opentelemetry.instrumentation:opentelemetry-instrumentation-bom:2.34.0")
-            mavenBom("org.jolokia:jolokia-bom:2.6.5")
+            mavenBom("org.jolokia:jolokia-bom:2.7.0")
         }
         dependencies {
             // Netflix Eureka still requests older HttpClient and Guava releases.
@@ -64,10 +64,10 @@ subprojects {
 spotless {
     kotlin {
         target("*/src/**/*.kt")
-        ktfmt("0.65").kotlinlangStyle()
+        ktfmt("0.65.1").kotlinlangStyle()
     }
     kotlinGradle {
         target("*.gradle.kts", "*/build.gradle.kts")
-        ktfmt("0.65").kotlinlangStyle()
+        ktfmt("0.65.1").kotlinlangStyle()
     }
 }

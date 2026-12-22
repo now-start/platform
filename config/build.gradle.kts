@@ -1,4 +1,4 @@
-version = "2.1.29"
+version = "2.1.30"
 
 dependencies {
     implementation("org.springframework.cloud:spring-cloud-config-server")

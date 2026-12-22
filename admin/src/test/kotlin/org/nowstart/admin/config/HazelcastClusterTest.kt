@@ -42,23 +42,19 @@ class HazelcastClusterTest {
             firstStore.append(listOf(event)).block(Duration.ofSeconds(10))
             await()
                 .atMost(Duration.ofSeconds(10))
-                .untilAsserted(
-                    {
-                        assertThat(secondStore.find(id).collectList().block(Duration.ofSeconds(5)))
-                            .containsExactly(event)
-                    },
-                )
+                .untilAsserted({
+                    assertThat(secondStore.find(id).collectList().block(Duration.ofSeconds(5)))
+                        .containsExactly(event)
+                })
             // 강제 종료로 원본 멤버를 잃어도 동기 백업에서 조회되어야 한다.
             first.getLifecycleService().terminate()
             await()
                 .atMost(Duration.ofSeconds(30))
-                .untilAsserted(
-                    {
-                        assertThat(survivor.getCluster().getMembers()).hasSize(1)
-                        assertThat(secondStore.find(id).collectList().block(Duration.ofSeconds(5)))
-                            .containsExactly(event)
-                    },
-                )
+                .untilAsserted({
+                    assertThat(survivor.getCluster().getMembers()).hasSize(1)
+                    assertThat(secondStore.find(id).collectList().block(Duration.ofSeconds(5)))
+                        .containsExactly(event)
+                })
         } finally {
             if (first.getLifecycleService().isRunning()) first.shutdown()
             if (second != null) second.shutdown()

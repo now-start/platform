@@ -139,11 +139,9 @@ class SecurityConfigTest {
         webTestClient
             .get()
             .uri("/config/other")
-            .headers(
-                { headers ->
-                    headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
-                },
-            )
+            .headers({ headers ->
+                headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
+            })
             .exchange()
             .expectStatus()
             .isNotFound()
@@ -164,11 +162,9 @@ class SecurityConfigTest {
         webTestClient
             .get()
             .uri("/echo-headers")
-            .headers(
-                { headers ->
-                    headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
-                },
-            )
+            .headers({ headers ->
+                headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
+            })
             .cookie("SESSION", "test-session")
             .exchange()
             .expectStatus()
@@ -186,11 +182,9 @@ class SecurityConfigTest {
         webTestClient
             .get()
             .uri("/admin/applications")
-            .headers(
-                { headers ->
-                    headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
-                },
-            )
+            .headers({ headers ->
+                headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
+            })
             .exchange()
             .expectStatus()
             .isNotFound()
@@ -221,11 +215,9 @@ class SecurityConfigTest {
         webTestClient
             .get()
             .uri("/config/other")
-            .headers(
-                { headers ->
-                    headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
-                },
-            )
+            .headers({ headers ->
+                headers.setBasicAuth(BASIC_ADMIN_USERNAME, BASIC_ADMIN_PASSWORD)
+            })
             .exchange()
             .expectStatus()
             .isNotFound()

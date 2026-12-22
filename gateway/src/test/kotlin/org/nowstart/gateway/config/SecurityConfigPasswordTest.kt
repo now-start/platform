@@ -22,16 +22,14 @@ class SecurityConfigPasswordTest {
     )
     @DisplayName("명시적인 BCrypt 비밀번호 형식은 허용한다")
     fun validBcryptPasswordShouldBeAccepted(password: String) {
-        thenCode(
-                {
-                    SecurityConfig(
-                        mock(GatewayAuthenticationEntryPoint::class.java),
-                        password,
-                        defaultRbac(),
-                        AuditClientAddressResolver(""),
-                    )
-                },
-            )
+        thenCode({
+                SecurityConfig(
+                    mock(GatewayAuthenticationEntryPoint::class.java),
+                    password,
+                    defaultRbac(),
+                    AuditClientAddressResolver(""),
+                )
+            })
             .doesNotThrowAnyException()
     }
 
@@ -50,16 +48,14 @@ class SecurityConfigPasswordTest {
     )
     @DisplayName("복호화 결과가 명시적인 BCrypt 형식이 아니면 거부한다")
     fun invalidBcryptPasswordShouldBeRejected(password: String?) {
-        thenThrownBy(
-                {
-                    SecurityConfig(
-                        mock(GatewayAuthenticationEntryPoint::class.java),
-                        password,
-                        defaultRbac(),
-                        AuditClientAddressResolver(""),
-                    )
-                },
-            )
+        thenThrownBy({
+                SecurityConfig(
+                    mock(GatewayAuthenticationEntryPoint::class.java),
+                    password,
+                    defaultRbac(),
+                    AuditClientAddressResolver(""),
+                )
+            })
             .isInstanceOf(IllegalStateException::class.java)
             .hasMessage("spring.security.user.password must be an explicit BCrypt hash")
     }

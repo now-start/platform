@@ -193,49 +193,45 @@ class HazelcastSessionIntegrationTest {
                     { request ->
                         request
                             .session()
-                            .flatMap(
-                                { session ->
-                                    val authority = SimpleGrantedAuthority("ROLE_USERS")
-                                    val principal =
-                                        DefaultOAuth2User(
-                                            listOf(authority),
-                                            mapOf("sub" to PRINCIPAL_NAME),
-                                            "sub",
-                                        )
-                                    val authentication =
-                                        OAuth2AuthenticationToken(
-                                            principal,
-                                            listOf(authority),
-                                            REGISTRATION_ID,
-                                        )
-                                    session
-                                        .getAttributes()
-                                        .put(
-                                            WebSessionServerSecurityContextRepository
-                                                .DEFAULT_SPRING_SECURITY_CONTEXT_ATTR_NAME,
-                                            SecurityContextImpl(authentication),
-                                        )
-                                    registrations
-                                        .findByRegistrationId(REGISTRATION_ID)
-                                        .switchIfEmpty(
-                                            Mono.error(
-                                                IllegalStateException(
-                                                    "OAuth2 client registration is missing",
-                                                ),
+                            .flatMap({ session ->
+                                val authority = SimpleGrantedAuthority("ROLE_USERS")
+                                val principal =
+                                    DefaultOAuth2User(
+                                        listOf(authority),
+                                        mapOf("sub" to PRINCIPAL_NAME),
+                                        "sub",
+                                    )
+                                val authentication =
+                                    OAuth2AuthenticationToken(
+                                        principal,
+                                        listOf(authority),
+                                        REGISTRATION_ID,
+                                    )
+                                session
+                                    .getAttributes()
+                                    .put(
+                                        WebSessionServerSecurityContextRepository
+                                            .DEFAULT_SPRING_SECURITY_CONTEXT_ATTR_NAME,
+                                        SecurityContextImpl(authentication),
+                                    )
+                                registrations
+                                    .findByRegistrationId(REGISTRATION_ID)
+                                    .switchIfEmpty(
+                                        Mono.error(
+                                            IllegalStateException(
+                                                "OAuth2 client registration is missing",
                                             ),
+                                        ),
+                                    )
+                                    .flatMap({ registration ->
+                                        authorizedClients.saveAuthorizedClient(
+                                            authorizedClient(registration),
+                                            authentication,
+                                            request.exchange(),
                                         )
-                                        .flatMap(
-                                            { registration ->
-                                                authorizedClients.saveAuthorizedClient(
-                                                    authorizedClient(registration),
-                                                    authentication,
-                                                    request.exchange(),
-                                                )
-                                            },
-                                        )
-                                        .then(ServerResponse.noContent().build())
-                                },
-                            )
+                                    })
+                                    .then(ServerResponse.noContent().build())
+                            })
                     },
                 )
                 .GET(
@@ -244,35 +240,28 @@ class HazelcastSessionIntegrationTest {
                         request
                             .principal()
                             .cast(OAuth2AuthenticationToken::class.java)
-                            .flatMap(
-                                { authentication ->
-                                    authorizedClients
-                                        .loadAuthorizedClient<OAuth2AuthorizedClient>(
-                                            REGISTRATION_ID,
-                                            authentication,
-                                            request.exchange(),
-                                        )
-                                        .flatMap(
-                                            { client ->
-                                                ServerResponse.ok()
-                                                    .bodyValue(
-                                                        mapOf(
-                                                            "principalName" to
-                                                                authentication.getName(),
-                                                            "registrationId" to
-                                                                client
-                                                                    .getClientRegistration()
-                                                                    .getRegistrationId(),
-                                                            "accessToken" to
-                                                                client
-                                                                    .getAccessToken()
-                                                                    .getTokenValue(),
-                                                        ),
-                                                    )
-                                            },
-                                        )
-                                },
-                            )
+                            .flatMap({ authentication ->
+                                authorizedClients
+                                    .loadAuthorizedClient<OAuth2AuthorizedClient>(
+                                        REGISTRATION_ID,
+                                        authentication,
+                                        request.exchange(),
+                                    )
+                                    .flatMap({ client ->
+                                        ServerResponse.ok()
+                                            .bodyValue(
+                                                mapOf(
+                                                    "principalName" to authentication.getName(),
+                                                    "registrationId" to
+                                                        client
+                                                            .getClientRegistration()
+                                                            .getRegistrationId(),
+                                                    "accessToken" to
+                                                        client.getAccessToken().getTokenValue(),
+                                                ),
+                                            )
+                                    })
+                            })
                     },
                 )
                 .build()

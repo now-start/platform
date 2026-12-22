@@ -19,13 +19,11 @@ class SecurityConfigAuditTest {
         val repository: AuditEventRepository = mock(AuditEventRepository::class.java)
         val captured: AtomicReference<AuditEvent> = AtomicReference()
         val thread: AtomicReference<String> = AtomicReference()
-        doAnswer(
-                { call ->
-                    captured.set(call.getArgument(0))
-                    thread.set(Thread.currentThread().getName())
-                    null
-                },
-            )
+        doAnswer({ call ->
+                captured.set(call.getArgument(0))
+                thread.set(Thread.currentThread().getName())
+                null
+            })
             .`when`(repository)
             .add(any())
         val exchange =
